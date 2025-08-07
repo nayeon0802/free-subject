@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>탄소 발자국 계산기</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 탄소 발자국 계산기</h1>
+        <p>일일 전자기기 사용시간과 교통수단 이용거리를 입력해주세요.</p>
+        <p class="source-info">※ 고야문화 및 포스코 뉴스룸 데이터 기준</p>
+
+        <div class="section">
+            <h2>📺 전자기기 사용시간 (시간)</h2>
+            <div class="input-group">
+                <label for="washer">세탁기:</label>
+                <input type="number" id="washer" min="0" max="24" step="0.1" placeholder="0">
+                <span>시간</span>
+            </div>
+            <div class="input-group">
+                <label for="refrigerator">냉장고:</label>
+                <input type="number" id="refrigerator" min="0" max="24" step="0.1" placeholder="24" value="24">
+                <span>시간</span>
+            </div>
+            <div class="input-group">
+                <label for="tv">TV:</label>
+                <input type="number" id="tv" min="0" max="24" step="0.1" placeholder="0">
+                <span>시간</span>
+            </div>
+            <div class="input-group">
+                <label for="aircon">에어컨:</label>
+                <input type="number" id="aircon" min="0" max="24" step="0.1" placeholder="0">
+                <span>시간</span>
+            </div>
+            <div class="input-group">
+                <label for="ricecooker">전기밥솥:</label>
+                <input type="number" id="ricecooker" min="0" max="24" step="0.1" placeholder="0">
+                <span>시간</span>
+            </div>
+            <div class="input-group">
+                <label for="fluorescent">형광등:</label>
+                <input type="number" id="fluorescent" min="0" max="24" step="0.1" placeholder="0">
+                <span>시간</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🚗 교통수단 이용거리 (1인 1km 이동 기준)</h2>
+            <div class="input-group">
+                <label for="airplane">비행기:</label>
+                <input type="number" id="airplane" min="0" step="1" placeholder="0">
+                <span>km</span>
+            </div>
+            <div class="input-group">
+                <label for="car">자가용:</label>
+                <input type="number" id="car" min="0" step="0.1" placeholder="0">
+                <span>km</span>
+            </div>
+            <div class="input-group">
+                <label for="subway">지하철:</label>
+                <input type="number" id="subway" min="0" step="0.1" placeholder="0">
+                <span>km</span>
+            </div>
+            <div class="input-group">
+                <label for="bus">버스:</label>
+                <input type="number" id="bus" min="0" step="0.1" placeholder="0">
+                <span>km</span>
+            </div>
+        </div>
+
+        <button onclick="calculateCarbon()" class="calculate-btn">탄소 발자국 계산하기</button>
+
+        <div id="result" class="result">
+            <h2>📊 계산 결과</h2>
+            <div class="result-item">
+                <span>전자기기 CO2 배출량:</span>
+                <span id="appliancesCO2">0 kg-CO2</span>
+            </div>
+            <div class="result-item">
+                <span>교통수단 CO2 배출량:</span>
+                <span id="transportCO2">0 kg-CO2</span>
+            </div>
+            <div class="result-item total">
+                <span>총 CO2 배출량:</span>
+                <span id="totalCO2">0 kg-CO2</span>
+            </div>
+            <div class="suggestion">
+                <p id="suggestion"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
